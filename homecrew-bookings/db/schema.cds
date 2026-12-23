@@ -2,6 +2,8 @@ namespace homecrew;
 
 using { managed } from '@sap/cds/common';
 
+type BookingStatus : String(12) enum { NEW; ASSIGNED; IN_PROGRESS; DONE; CANCELLED; }
+
 entity Customers {
   key ID   : String(10);
       name : String(80);
@@ -23,6 +25,6 @@ entity Bookings : managed {
       address       : String(200)              @mandatory;
       preferredDate : Date                     @mandatory;
       problem       : String(500);
-      status        : String(12) default 'NEW';
+      status        : BookingStatus default 'NEW' @assert.range;
       technician    : String(80);
 }
