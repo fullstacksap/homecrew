@@ -7,6 +7,12 @@ annotate JobService.Bookings with @(
     Title         : { Value: service.name },
     Description   : { Value: customer.name }
   },
+  UI.Identification: [
+    { $Type: 'UI.DataFieldForAction', Action: 'JobService.assign',    Label: 'Assign' },
+    { $Type: 'UI.DataFieldForAction', Action: 'JobService.startWork', Label: 'Start work' },
+    { $Type: 'UI.DataFieldForAction', Action: 'JobService.finish',    Label: 'Finish' },
+    { $Type: 'UI.DataFieldForAction', Action: 'JobService.cancelJob', Label: 'Cancel job' }
+  ],
   UI.HeaderFacets: [
     { $Type: 'UI.ReferenceFacet', Target: '@UI.DataPoint#Status' }
   ],
@@ -49,3 +55,12 @@ annotate JobService.Bookings with @(
   problem       @title: 'Problem' @UI.MultiLineText;
   statusColor   @UI.Hidden;
 }
+
+// Offer only the moves that are allowed right now.
+annotate JobService.Bookings with actions {
+  assign    @Core.OperationAvailable: ($self.status = 'NEW');
+  startWork @Core.OperationAvailable: ($self.status = 'ASSIGNED');
+  finish    @Core.OperationAvailable: ($self.status = 'IN_PROGRESS');
+  cancelJob @Core.OperationAvailable: ($self.status = 'NEW' or $self.status = 'ASSIGNED')
+            @Common.IsActionCritical;
+};

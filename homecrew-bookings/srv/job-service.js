@@ -26,6 +26,17 @@ export default class JobService extends cds.ApplicationService {
         req.error(400, 'Name the technician when you assign the job.', 'technician')
     })
 
+    // Each button is an update through this service, so the rules above always run.
+    const move = (status) => async (req) => {
+      const { ID } = req.params[0]
+      await this.update(Bookings, ID).with({ status, ...req.data })
+      return this.read(Bookings, ID)
+    }
+    this.on('assign', Bookings, move('ASSIGNED'))
+    this.on('startWork', Bookings, move('IN_PROGRESS'))
+    this.on('finish', Bookings, move('DONE'))
+    this.on('cancelJob', Bookings, move('CANCELLED'))
+
     return super.init()
   }
 }

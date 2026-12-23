@@ -91,3 +91,15 @@ test('lesson 08: each role gets only what it needs', async () => {
   ]
   for (const [user, method, path, status] of expected) assert.equal((await call(user, method, path)).status, status, `${user} ${method} ${path}`)
 })
+
+test('Fiori lesson 05: the buttons follow the same rules', async () => {
+  const { ID } = (await book()).json
+  const press = (action, body = {}) => call('nadia', 'POST', `job/Bookings(${ID})/JobService.${action}`, body)
+  assert.equal((await press('finish')).status, 409)
+  assert.equal((await press('assign')).error.target, 'technician')
+  assert.equal((await press('assign', { technician: 'Kumar' })).json.status, 'ASSIGNED')
+  assert.equal((await press('startWork')).json.status, 'IN_PROGRESS')
+  assert.equal((await press('cancelJob')).status, 409)
+  assert.equal((await press('finish')).json.status, 'DONE')
+  assert.equal((await call('aisyah', 'POST', `job/Bookings(${ID})/JobService.assign`, { technician: 'Me' })).status, 403)
+})
