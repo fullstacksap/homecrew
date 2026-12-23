@@ -28,3 +28,9 @@ entity Bookings : managed {
       status        : BookingStatus default 'NEW' @assert.range;
       technician    : String(80);
 }
+
+// What HomeCrew promises its customers, one sentence per row.
+entity Facts {
+  key ID   : String(4);
+      text : String(300);
+}

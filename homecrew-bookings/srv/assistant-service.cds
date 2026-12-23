@@ -7,4 +7,10 @@ service AssistantService {
     needsReview : Boolean;
     reason      : String;
   };
+
+  action answer(question : String(500) @mandatory) returns {
+    answer      : String(1000);
+    source      : String(4);
+    needsReview : Boolean;
+  };
 }
