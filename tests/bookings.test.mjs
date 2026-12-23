@@ -84,7 +84,7 @@ test('lesson 08: each role gets only what it needs', async () => {
     [null, 'GET', 'job/Bookings', 401],
     ['aisyah', 'GET', 'job/Bookings', 403],
     ['nadia', 'GET', 'job/Bookings', 200],
-    ['nadia', 'DELETE', 'job/Bookings(1)', 403],
+    ['nadia', 'DELETE', 'job/Bookings(1)', 405], // 403 until Fiori lesson 03 declares it not deletable
     [null, 'GET', 'booking/Services', 200],
     [null, 'GET', 'booking/Bookings', 401],
     ['aisyah', 'DELETE', 'booking/Bookings(1)', 403],
