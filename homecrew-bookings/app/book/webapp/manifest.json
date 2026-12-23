@@ -7,6 +7,15 @@
     "title": "{{appTitle}}",
     "applicationVersion": {
       "version": "1.0.0"
+    },
+    "dataSources": {
+      "bookingService": {
+        "uri": "/odata/v4/booking/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
     }
   },
   "sap.ui5": {
@@ -30,6 +39,14 @@
             ""
           ],
           "fallbackLocale": ""
+        }
+      },
+      "": {
+        "dataSource": "bookingService",
+        "settings": {
+          "autoExpandSelect": true,
+          "operationMode": "Server",
+          "groupId": "$direct"
         }
       }
     }

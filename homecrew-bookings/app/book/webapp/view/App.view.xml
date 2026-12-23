@@ -12,6 +12,42 @@
           <Text id="answer" text="{ui>/answer}" class="sapUiSmallMarginTop" />
         </VBox>
       </Panel>
+
+      <List
+          headerText="{i18n>priceList}"
+          items="{path: '/Services', sorter: {path: 'name'}}"
+          class="sapUiMediumMarginTop">
+        <ObjectListItem
+            title="{name}"
+            number="{
+              parts: ['price', 'currency'],
+              type: 'sap.ui.model.type.Currency',
+              formatOptions: {showMeasure: false}
+            }"
+            numberUnit="{currency}" />
+      </List>
+
+      <Table
+          id="bookings"
+          headerText="{i18n>myBookings}"
+          noDataText="{i18n>noBookings}"
+          items="{path: '/Bookings', sorter: {path: 'preferredDate', descending: true}}"
+          class="sapUiMediumMarginTop">
+        <columns>
+          <Column><Text text="{i18n>service}" /></Column>
+          <Column><Text text="{i18n>date}" /></Column>
+          <Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>address}" /></Column>
+          <Column hAlign="End"><Text text="{i18n>status}" /></Column>
+        </columns>
+        <items>
+          <ColumnListItem>
+            <Text text="{service/name}" />
+            <Text text="{path: 'preferredDate', type: 'sap.ui.model.odata.type.Date', formatOptions: {style: 'medium'}}" />
+            <Text text="{address}" />
+            <ObjectStatus text="{status}" state="{path: 'status', formatter: '.statusState'}" />
+          </ColumnListItem>
+        </items>
+      </Table>
     </Page>
   </App>
 </mvc:View>
