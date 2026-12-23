@@ -1,0 +1,4 @@
+ID,customer_ID,service_ID,address,preferredDate,problem,status,technician
+1,C1002,SVC-PLUMB-CALLOUT,"21 Lorong Mawar, George Town",2026-12-10,Pipe under the kitchen sink is leaking,DONE,Faizal
+2,C1001,SVC-AC-CLEAN,"8 Jalan Cempaka, Petaling Jaya",2026-12-15,Bedroom air-con drips water,ASSIGNED,Kumar
+3,C1001,SVC-AC-INSTALL,"8 Jalan Cempaka, Petaling Jaya",2026-12-20,New unit for the living room,NEW,

@@ -1,0 +1,5 @@
+ID,name,trade,price,currency
+SVC-AC-CLEAN,Air-con chemical clean,AIRCON,180.00,MYR
+SVC-AC-INSTALL,Air-con installation,AIRCON,350.00,MYR
+SVC-PLUMB-CALLOUT,Emergency plumbing call-out,PLUMBING,120.00,MYR
+SVC-CLEAN-OFFICE,Office cleaning per visit,CLEANING,400.00,MYR
