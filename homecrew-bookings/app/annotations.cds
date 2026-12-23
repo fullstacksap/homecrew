@@ -3,8 +3,29 @@ using JobService from '../srv/job-service';
 annotate JobService.Bookings with @(
   UI.HeaderInfo: {
     TypeName      : 'Job',
-    TypeNamePlural: 'Jobs'
+    TypeNamePlural: 'Jobs',
+    Title         : { Value: service.name },
+    Description   : { Value: customer.name }
   },
+  UI.HeaderFacets: [
+    { $Type: 'UI.ReferenceFacet', Target: '@UI.DataPoint#Status' }
+  ],
+  UI.DataPoint #Status: { Value: status, Title: 'Status', Criticality: statusColor },
+  UI.Facets: [
+    { $Type: 'UI.ReferenceFacet', Label: 'Job',      Target: '@UI.FieldGroup#Job' },
+    { $Type: 'UI.ReferenceFacet', Label: 'Customer', Target: '@UI.FieldGroup#Customer' }
+  ],
+  UI.FieldGroup #Job: { Data: [
+    { Value: ID },
+    { Value: preferredDate },
+    { Value: technician },
+    { Value: problem }
+  ] },
+  UI.FieldGroup #Customer: { Data: [
+    { Value: customer.name, Label: 'Name' },
+    { Value: address },
+    { Value: customer.city, Label: 'City' }
+  ] },
   UI.SelectionFields: [ status, preferredDate, technician ],
   UI.LineItem: [
     { Value: ID,            Label: 'Booking' },
@@ -25,6 +46,6 @@ annotate JobService.Bookings with @(
   status        @title: 'Status';
   technician    @title: 'Technician';
   address       @title: 'Address';
-  problem       @title: 'Problem';
+  problem       @title: 'Problem' @UI.MultiLineText;
   statusColor   @UI.Hidden;
 }
