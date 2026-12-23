@@ -1,0 +1,14 @@
+[
+  { "text": "Water is leaking under the kitchen sink",        "trade": "PLUMBING", "urgency": "NORMAL" },
+  { "text": "Pipe burst, water everywhere",                   "trade": "PLUMBING", "urgency": "HIGH" },
+  { "text": "Paip dapur bocor, lantai basah",                 "trade": "PLUMBING", "urgency": "NORMAL" },
+  { "text": "Tandas tersumbat",                               "trade": "PLUMBING", "urgency": "NORMAL" },
+  { "text": "Bedroom air-con drips water",                    "trade": "AIRCON",   "urgency": "NORMAL" },
+  { "text": "Aircon not cooling since yesterday",             "trade": "AIRCON",   "urgency": "NORMAL" },
+  { "text": "Penghawa dingin tak sejuk",                      "trade": "AIRCON",   "urgency": "NORMAL" },
+  { "text": "Sparks from the aircon plug",                    "trade": "AIRCON",   "urgency": "HIGH" },
+  { "text": "Office carpet needs cleaning before Monday",     "trade": "CLEANING", "urgency": "NORMAL" },
+  { "text": "Please clean the lobby every Friday",            "trade": "CLEANING", "urgency": "NORMAL" },
+  { "text": "The ceiling fan makes a noise",                  "trade": "UNKNOWN",  "urgency": "NORMAL" },
+  { "text": "Can you paint my living room?",                  "trade": "UNKNOWN",  "urgency": "NORMAL" }
+]

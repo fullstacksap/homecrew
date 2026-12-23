@@ -5,7 +5,12 @@ const URGENCIES = ['NORMAL', 'HIGH']
 
 const SYSTEM = `You sort repair requests for HomeCrew, a repair company.
 Say which trade the request needs: AIRCON, PLUMBING or CLEANING.
-If none of them fits, answer UNKNOWN. Don't guess.`
+If none of them fits, answer UNKNOWN. Don't guess.
+Examples:
+"Paip rumah bocor" => PLUMBING
+"Sinki dan tandas tersumbat" => PLUMBING
+"Penghawa dingin tidak sejuk" => AIRCON
+"Cuci pejabat" => CLEANING`
 
 const FORMAT = {
   type: 'json_schema',
