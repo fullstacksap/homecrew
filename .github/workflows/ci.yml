@@ -28,6 +28,9 @@ jobs:
         run: npm update
         working-directory: homecrew-bookings
       - run: node --test tests/*.test.mjs
+      - name: AI golden set (against the stand-in model)
+        run: node tools/stand-in-model.mjs & sleep 2 && npm run -s eval
+        working-directory: homecrew-bookings
       - name: Production build
         run: npx --yes -p @sap/cds-dk@10 cds build --production
         working-directory: homecrew-bookings

@@ -103,3 +103,25 @@ test('Fiori lesson 05: the buttons follow the same rules', async () => {
   assert.equal((await press('finish')).json.status, 'DONE')
   assert.equal((await call('aisyah', 'POST', `job/Bookings(${ID})/JobService.assign`, { technician: 'Me' })).status, 403)
 })
+
+test('Business AI: triage, answers and masking against the stand-in model', async () => {
+  const model = spawn('node', ['tools/stand-in-model.mjs'], { cwd: APP })
+  let log = ''
+  model.stdout.on('data', (d) => (log += d))
+  try {
+    while (!log.includes('4010')) await new Promise((r) => setTimeout(r, 50))
+    const ask = (action, body) => call('nadia', 'POST', `assistant/${action}`, body)
+
+    assert.equal((await ask('triage', { problem: 'Pipe burst, water everywhere' })).json.urgency, 'HIGH')
+    assert.equal((await ask('triage', { problem: 'The ceiling fan makes a noise' })).json.needsReview, true)
+    assert.equal((await ask('answer', { question: 'How long is the warranty on your work?' })).json.source, 'F2')
+    assert.equal((await ask('answer', { question: 'What is the capital of France?' })).json.answer, null)
+
+    await ask('triage', { problem: 'Tap drips, call 012-345 6789' })
+    assert.match(log, /call \[PHONE\]/)
+  } finally {
+    model.kill()
+  }
+  // Model gone: a person takes over, nothing breaks.
+  assert.equal((await call('nadia', 'POST', 'assistant/triage', { problem: 'Tap drips' })).json.needsReview, true)
+})
