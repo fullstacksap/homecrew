@@ -1,0 +1,17 @@
+<mvc:View
+    controllerName="homecrew.book.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+  <App>
+    <Page title="{i18n>appTitle}" class="sapUiContentPadding">
+      <Panel headerText="{i18n>askPrice}">
+        <VBox alignItems="Start">
+          <Label text="{i18n>hours}" labelFor="hours" />
+          <StepInput id="hours" min="1" max="12" value="{ui>/hours}" change=".onHoursChange" width="10rem" />
+          <Text id="answer" text="{ui>/answer}" class="sapUiSmallMarginTop" />
+        </VBox>
+      </Panel>
+    </Page>
+  </App>
+</mvc:View>
