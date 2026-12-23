@@ -11,5 +11,23 @@
   "scripts": {
     "start": "cds-serve"
   },
-  "private": true
+  "private": true,
+  "cds": {
+    "requires": {
+      "auth": {
+        "users": {
+          "aisyah": {
+            "roles": [
+              "Customer"
+            ]
+          },
+          "nadia": {
+            "roles": [
+              "Dispatcher"
+            ]
+          }
+        }
+      }
+    }
+  }
 }
