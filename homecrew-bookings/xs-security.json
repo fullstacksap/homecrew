@@ -1,0 +1,31 @@
+{
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Customer",
+      "description": "Customer"
+    },
+    {
+      "name": "$XSAPPNAME.Dispatcher",
+      "description": "Dispatcher"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name": "Customer",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.Customer"
+      ],
+      "attribute-references": []
+    },
+    {
+      "name": "Dispatcher",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.Dispatcher"
+      ],
+      "attribute-references": []
+    }
+  ]
+}
