@@ -18,10 +18,10 @@ entity Services {
 
 entity Bookings : managed {
   key ID            : Integer;
-      customer      : Association to Customers;
-      service       : Association to Services;
-      address       : String(200);
-      preferredDate : Date;
+      customer      : Association to Customers @mandatory @assert.target;
+      service       : Association to Services  @mandatory @assert.target;
+      address       : String(200)              @mandatory;
+      preferredDate : Date                     @mandatory;
       problem       : String(500);
       status        : String(12) default 'NEW';
       technician    : String(80);
