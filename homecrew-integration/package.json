@@ -1,0 +1,13 @@
+{
+  "name": "homecrew-integration",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "map": "xslt3 -xsl:mapping/workorders-to-bookings.xsl -s:mapping/workorders.xml -o:mapping/bookings.xml",
+    "flow": "node flow/run.mjs"
+  },
+  "devDependencies": {
+    "xslt3": "^2.7.0"
+  }
+}
