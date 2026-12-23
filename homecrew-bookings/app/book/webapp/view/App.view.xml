@@ -1,0 +1,80 @@
+<mvc:View
+    controllerName="homecrew.book.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    displayBlock="true">
+  <App>
+    <Page title="{i18n>appTitle}" class="sapUiContentPadding">
+      <Panel headerText="{i18n>askPrice}">
+        <VBox alignItems="Start">
+          <Label text="{i18n>hours}" labelFor="hours" />
+          <StepInput id="hours" min="1" max="12" value="{ui>/hours}" change=".onHoursChange" width="10rem" />
+          <Text id="answer" text="{ui>/answer}" class="sapUiSmallMarginTop" />
+        </VBox>
+      </Panel>
+
+      <Panel headerText="{i18n>newBooking}" class="sapUiMediumMarginTop">
+        <VBox id="form" width="100%" class="sapUiSmallMarginBottom">
+          <Label text="{i18n>service}" labelFor="service" required="true" />
+          <Select
+              id="service"
+              width="100%"
+              forceSelection="false"
+              selectedKey="{service_ID}"
+              items="{path: '/Services', sorter: {path: 'name'}}">
+            <core:Item key="{ID}" text="{name}" />
+          </Select>
+
+          <Label text="{i18n>date}" labelFor="date" required="true" class="sapUiSmallMarginTop" />
+          <DatePicker
+              id="date"
+              value="{path: 'preferredDate', type: 'sap.ui.model.odata.type.Date', formatOptions: {style: 'medium'}}" />
+
+          <Label text="{i18n>address}" labelFor="address" required="true" class="sapUiSmallMarginTop" />
+          <Input id="address" value="{address}" maxLength="200" />
+
+          <Label text="{i18n>problem}" labelFor="problem" class="sapUiSmallMarginTop" />
+          <TextArea id="problem" value="{problem}" maxLength="500" rows="3" width="100%" />
+        </VBox>
+        <Button text="{i18n>send}" type="Emphasized" press=".onBook" />
+      </Panel>
+
+      <List
+          headerText="{i18n>priceList}"
+          items="{path: '/Services', sorter: {path: 'name'}}"
+          class="sapUiMediumMarginTop">
+        <ObjectListItem
+            title="{name}"
+            number="{
+              parts: ['price', 'currency'],
+              type: 'sap.ui.model.type.Currency',
+              formatOptions: {showMeasure: false}
+            }"
+            numberUnit="{currency}" />
+      </List>
+
+      <Table
+          id="bookings"
+          headerText="{i18n>myBookings}"
+          noDataText="{i18n>noBookings}"
+          items="{path: '/Bookings', sorter: {path: 'preferredDate', descending: true}}"
+          class="sapUiMediumMarginTop">
+        <columns>
+          <Column><Text text="{i18n>service}" /></Column>
+          <Column><Text text="{i18n>date}" /></Column>
+          <Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>address}" /></Column>
+          <Column hAlign="End"><Text text="{i18n>status}" /></Column>
+        </columns>
+        <items>
+          <ColumnListItem>
+            <Text text="{service/name}" />
+            <Text text="{path: 'preferredDate', type: 'sap.ui.model.odata.type.Date', formatOptions: {style: 'medium'}}" />
+            <Text text="{address}" />
+            <ObjectStatus text="{status}" state="{path: 'status', formatter: '.statusState'}" />
+          </ColumnListItem>
+        </items>
+      </Table>
+    </Page>
+  </App>
+</mvc:View>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WorkOrders xmlns="urn:seri-indah:workorders" sentOn="2026-12-23">
+  <WorkOrder no="WO-7001">
+    <Category>HVAC</Category>
+    <Site>Level 3 food court, Seri Indah Mall, Kuala Lumpur</Site>
+    <WantedOn>15/01/2027</WantedOn>
+    <Remark>Air-con drips on the tables</Remark>
+  </WorkOrder>
+  <WorkOrder no="WO-7002">
+    <Category>CLEANING</Category>
+    <Site>Management office, Seri Indah Mall, Kuala Lumpur</Site>
+    <WantedOn>01/12/2026</WantedOn>
+  </WorkOrder>
+  <WorkOrder no="WO-7003">
+    <Category>PLUMB</Category>
+    <Site>Basement 1, Seri Indah Mall, Kuala Lumpur</Site>
+    <WantedOn>18/01/2027</WantedOn>
+    <Remark>Pipe &amp; valve leaking next to pump 2</Remark>
+  </WorkOrder>
+</WorkOrders>

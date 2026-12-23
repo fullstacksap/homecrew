@@ -1,0 +1,82 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "homecrew.jobs",
+    "type": "application",
+    "title": "HomeCrew Jobs",
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/job/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui5": {
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.fe.templates": {}
+      }
+    },
+    "models": {
+      "": {
+        "dataSource": "mainService",
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "routing": {
+      "routes": [
+        {
+          "name": "JobList",
+          "pattern": ":?query:",
+          "target": "JobList"
+        },
+        {
+          "name": "JobPage",
+          "pattern": "Bookings({key}):?query:",
+          "target": "JobPage"
+        }
+      ],
+      "targets": {
+        "JobList": {
+          "type": "Component",
+          "id": "JobList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Bookings",
+              "initialLoad": "Enabled",
+              "navigation": {
+                "Bookings": {
+                  "detail": {
+                    "route": "JobPage"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "JobPage": {
+          "type": "Component",
+          "id": "JobPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/Bookings"
+            }
+          }
+        }
+      }
+    }
+  }
+}

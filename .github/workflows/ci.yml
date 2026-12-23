@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * 1" # Mondays: do the lessons still work with SAP's newest packages?
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bookings:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: homecrew-bookings/package-lock.json
+      - run: npm ci
+        working-directory: homecrew-bookings
+      - name: Newest packages (weekly run only)
+        if: github.event_name == 'schedule'
+        run: npm update
+        working-directory: homecrew-bookings
+      - run: node --test tests/*.test.mjs
+      - name: AI golden set (against the stand-in model)
+        run: node tools/stand-in-model.mjs & sleep 2 && npm run -s eval
+        working-directory: homecrew-bookings
+      - name: Production build
+        run: npx --yes -p @sap/cds-dk@10 cds build --production
+        working-directory: homecrew-bookings
+
+  integration:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: homecrew-integration
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci && npm run map
+      - name: Test the Groovy script
+        run: |
+          mkdir lib
+          for jar in groovy groovy-xml groovy-json; do
+            curl -sSfo lib/$jar.jar https://repo1.maven.org/maven2/org/apache/groovy/$jar/4.0.24/$jar-4.0.24.jar
+          done
+          java -cp "lib/*:script" groovy.ui.GroovyMain script/test.groovy | tee out.txt
+          ! grep WRONG out.txt
+
+  abap:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: homecrew-abap
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: git clone --depth 1 https://github.com/open-abap/open-abap-core && npm ci
+      - name: Run every program, then the unit tests
+        run: |
+          for file in src/*.prog.abap; do
+            name=$(basename "$file" .prog.abap)
+            echo "== $name"; npm run -s abap "$name"; echo
+          done
+          npm run -s abap test
