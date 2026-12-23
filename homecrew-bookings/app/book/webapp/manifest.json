@@ -49,6 +49,7 @@
           "groupId": "$direct"
         }
       }
-    }
+    },
+    "handleValidation": true
   }
 }
